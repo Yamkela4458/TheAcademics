@@ -7,15 +7,16 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 
+<!-- Body -->
 <body>
-
-  <section class="loop-section">
+ <section class="loop-section">
     <svg viewBox="0 0 600 300" class="loop-svg" aria-hidden="true">
       <path id="loopPath" d="M100 150 C160 40 440 40 500 150 C440 260 160 260 100 150" fill="none"/>
     </svg>
     <div class="walker"></div>
   </section>
 
+  <!-- Header Section -->
   <header>
     <h1>The Academic, For Academics!</h1>
     <p>Where Every Academic Researcher is Empowered.</p>
@@ -31,6 +32,7 @@
     <h2 class="fuzzy-text">Exploring Knowledge Frontiers</h2>
   </section>
 
+<!-- Hero Section -->
   <section class="hero">
     <div class="hero-content">
       <h2>Hello there Researcher, Welcome to the world of Academics!</h2>
@@ -42,10 +44,10 @@
     </div>
   </section>
 
-  <!-- ACADEMIC RESEARCH DATABASE SIMULATION -->
+  <!-- Academic Research Database -->
   <section id="database" class="db-section">
     <div class="db-header-bar">
-      <h2>Academic Research Database <span class="db-badge">ERIC / Scholar Index</span></h2>
+      <h2>Academic Research Database <span class="db-badge">Scholar Index</span></h2>
       <button type="button" id="toggleSavedBtn" class="db-chip-btn">
         Saved Library (<span id="savedCount">0</span>)
       </button>
@@ -56,9 +58,10 @@
       <input
         type="text"
         id="dbQueryInput"
-        placeholder='Search titles, abstracts, descriptors... (e.g. "machine learning" AND education, author:Lusithi)'
-        aria-label="Search academic database"
-      />
+        placeholder='Search titles, abstracts, descriptors... (e.g. "Psychology" AND Education, author: Carl Jung)'
+        aria-label="Search academic database"/>
+      
+      <!-- Search Button -->
       <button type="submit" class="btn db-search-btn">Search</button>
       <button type="button" id="dbResetBtn" class="db-secondary-btn">Reset</button>
     </form>
@@ -151,7 +154,7 @@
     </div>
   </div>
 
-  <!-- ORIGINAL REPOSITORY DIRECTORY -->
+  <!-- Academic databases links sections -->
   <section id="menu">
     <h2>Academic Resources</h2>
     <div class="menu-items">
@@ -216,7 +219,6 @@
       <h2 class="glow-title">Contact Me</h2>
       <div class="contact-info">
         <h4 class="contact-line">Email: <span>lusithiyamkela@gmail.com</span> | <span>yamkelalusithi1@gmail.com</span></h4>
-        <h4 class="contact-line">Phone: <span>+27 66 543 0254</span></h4>
       </div>
     </div>
   </section>
