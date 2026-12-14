@@ -3,118 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Academic | For Academics!</title>
-  <link rel="Stylesheet" href="style.css" />
+  <title>The Academic | Academic Research Database</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-<section class="loop-section">
-  <svg viewBox="0 0 600 300" class="loop-svg" aria-hidden="true">
-    <path id="loopPath" d="M100 150 C160 40 440 40 500 150 C440 260 160 260 100 150" fill="none"/>
-  </svg>
-  <div class="walker"></div>
-</section>
+  <section class="loop-section">
+    <svg viewBox="0 0 600 300" class="loop-svg" aria-hidden="true">
+      <path id="loopPath" d="M100 150 C160 40 440 40 500 150 C440 260 160 260 100 150" fill="none"/>
+    </svg>
+    <div class="walker"></div>
+  </section>
 
   <header>
     <h1>The Academic, For Academics!</h1>
     <p>Where Every Academic Researcher is Empowered.</p>
     <nav>
-      <a href="index.html">Home</a>
+      <a href="#database">Research Database</a>
+      <a href="#menu">External Repositories</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
-<section class="fuzzy-section">
-  <h2 class="fuzzy-text">Exploring Knowledge Frontiers</h2>
-</section>
+  <section class="fuzzy-section">
+    <h2 class="fuzzy-text">Exploring Knowledge Frontiers</h2>
+  </section>
 
   <section class="hero">
-  <div class="hero-content">
-    <h2>Hello there Researcher, Welcome to the world of Academics!</h2>
-    <p>Reliable academic research resources for your studies.</p>
-    <a href="https://library.harvard.edu/how-to/get-scholarly-articles-free" class="btn">Want Free Harvard Academic Journals?</a>
-  </div>
-</section>
+    <div class="hero-content">
+      <h2>Hello there Researcher, Welcome to the world of Academics!</h2>
+      <p>Search peer-reviewed journals, ERIC-indexed papers, datasets, and dissertations.</p>
+      <div class="hero-actions">
+        <a href="#database" class="btn">Launch Research Database</a>
+        <a href="https://library.harvard.edu/how-to/get-scholarly-articles-free" target="_blank" rel="noopener" class="btn">Free Harvard Journals</a>
+      </div>
+    </div>
+  </section>
 
+  <!-- ACADEMIC RESEARCH DATABASE SIMULATION -->
+  <section id="database" class="db-section">
+    <div class="db-header-bar">
+      <h2>Academic Research Database <span class="db-badge">ERIC / Scholar Index</span></h2>
+      <button type="button" id="toggleSavedBtn" class="db-chip-btn">
+        Saved Library (<span id="savedCount">0</span>)
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <form id="dbSearchForm" class="db-search-box" autocomplete="off">
+      <input
+        type="text"
+        id="dbQueryInput"
+        placeholder='Search titles, abstracts, descriptors... (e.g. "machine learning" AND education, author:Lusithi)'
+        aria-label="Search academic database"
+      />
+      <button type="submit" class="btn db-search-btn">Search</button>
+      <button type="button" id="dbResetBtn" class="db-secondary-btn">Reset</button>
+    </form>
+
+    <!-- Facet Filters -->
+    <div class="db-facets">
+      <div class="facet-group">
+        <label for="facetDiscipline">Discipline:</label>
+        <select id="facetDiscipline">
+          <option value="ALL">All Disciplines</option>
+          <option value="Education & Pedagogy">Education &amp; Pedagogy</option>
+          <option value="Computer Science & AI">Computer Science &amp; AI</option>
+          <option value="Economics & Development">Economics &amp; Development</option>
+          <option value="Public Health & Medicine">Public Health &amp; Medicine</option>
+          <option value="Environmental Science">Environmental Science</option>
+        </select>
+      </div>
+
+      <div class="facet-group">
+        <label for="facetType">Source Type:</label>
+        <select id="facetType">
+          <option value="ALL">All Source Types</option>
+          <option value="Peer-Reviewed Journal">Peer-Reviewed Journal (EJ)</option>
+          <option value="ERIC Document">ERIC Document (ED)</option>
+          <option value="Conference Proceeding">Conference Proceeding</option>
+          <option value="Thesis / Dissertation">Thesis / Dissertation</option>
+        </select>
+      </div>
+
+      <div class="facet-group">
+        <label for="facetYear">Since Year:</label>
+        <select id="facetYear">
+          <option value="0">Any Time</option>
+          <option value="2025">Since 2025</option>
+          <option value="2023">Since 2023</option>
+          <option value="2020">Since 2020</option>
+        </select>
+      </div>
+
+      <div class="facet-group">
+        <label for="facetSort">Sort By:</label>
+        <select id="facetSort">
+          <option value="relevance">Relevance</option>
+          <option value="citations">Cited By (High to Low)</option>
+          <option value="newest">Publication Year (Newest)</option>
+        </select>
+      </div>
+
+      <label class="facet-checkbox">
+        <input type="checkbox" id="facetPeerReviewed" />
+        Peer-Reviewed Only
+      </label>
+
+      <label class="facet-checkbox">
+        <input type="checkbox" id="facetFullText" />
+        Full Text Available
+      </label>
+    </div>
+
+    <!-- Descriptor Quick-Tags -->
+    <div id="descriptorBar" class="db-descriptors" aria-label="ERIC Descriptors"></div>
+
+    <!-- Status & Metrics Bar -->
+    <div class="db-status-bar">
+      <span id="dbResultStats">Loading index...</span>
+      <span id="dbActiveFilterNote"></span>
+    </div>
+
+    <!-- Results Container -->
+    <div id="dbResultsList" class="db-results-list"></div>
+
+    <!-- Pagination -->
+    <div id="dbPagination" class="db-pagination"></div>
+  </section>
+
+  <!-- Citation Modal -->
+  <div id="citationModal" class="db-modal" aria-hidden="true">
+    <div class="db-modal-content">
+      <div class="db-modal-top">
+        <h3>Cite Record</h3>
+        <button type="button" id="closeModalBtn" class="db-close-btn">&times;</button>
+      </div>
+      <div class="citation-tabs">
+        <button type="button" class="cite-tab active" data-format="APA">APA 7th</button>
+        <button type="button" class="cite-tab" data-format="HARVARD">Harvard</button>
+        <button type="button" class="cite-tab" data-format="BIBTEX">BibTeX</button>
+      </div>
+      <pre id="citationOutput" class="citation-box"></pre>
+      <button type="button" id="copyCitationBtn" class="btn">Copy Citation</button>
+    </div>
+  </div>
+
+  <!-- ORIGINAL REPOSITORY DIRECTORY -->
   <section id="menu">
     <h2>Academic Resources</h2>
     <div class="menu-items">
       <div class="item">
         <h3>Academic Journals</h3>
         <ul>
-          <li><a href="https://scholar.google.com/">Google Scholar</a></li>
-          <li><a href="https://www.jstor.org">JSTOR</a></li>
-          <li><a href="https://www.doaj.org">DOAJ</a></li>
-          <li><a href="https://eric.ed.gov/">ERIC (Education Resources)</a></li>
-          <li><a href="https://www.springer.com/">Springer</a></li>
-          <li><a href="https://journals.sagepub.com/">SAGE Journals</a></li>
+          <li><a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://www.jstor.org" target="_blank" rel="noopener">JSTOR</a></li>
+          <li><a href="https://www.doaj.org" target="_blank" rel="noopener">DOAJ</a></li>
+          <li><a href="https://eric.ed.gov/" target="_blank" rel="noopener">ERIC (Education Resources)</a></li>
+          <li><a href="https://www.springer.com/" target="_blank" rel="noopener">Springer</a></li>
+          <li><a href="https://journals.sagepub.com/" target="_blank" rel="noopener">SAGE Journals</a></li>
         </ul>
       </div>
 
-        <span class="floating-graduate">🎓</span>
+      <span class="floating-graduate">🎓</span>
       <div class="item">
         <h3>EBooks</h3>
         <ul>
-          <li><a href="https://openlibrary.org">Open Library</a></li>
-          <li><a href="https://open.umn.edu/opentextbooks">Open Textbook Library</a></li>
-          <li><a href="https://bookboon.com/en/student">Bookboon</a></li>
-          <li><a href="https://www.gutenberg.org/">Project Gutenberg</a></li>
+          <li><a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a></li>
+          <li><a href="https://open.umn.edu/opentextbooks" target="_blank" rel="noopener">Open Textbook Library</a></li>
+          <li><a href="https://bookboon.com/en/student" target="_blank" rel="noopener">Bookboon</a></li>
+          <li><a href="https://www.gutenberg.org/" target="_blank" rel="noopener">Project Gutenberg</a></li>
         </ul>
       </div>
 
-        <span class="floating-graduate">🎓</span>
+      <span class="floating-graduate">🎓</span>
       <div class="item">
         <h3>Data/Statistics</h3>
         <ul>
-          <li><a href="https://datatopics.worldbank.org/education/">World Bank Education</a></li>
-          <li><a href="https://southafrica.opendataforafrica.org/">SA Open Data</a></li>
-          <li><a href="https://www.statssa.gov.za/">Statistics South Africa</a></li>
-          <li><a href="https://data.un.org/">UN Data</a></li>
+          <li><a href="https://datatopics.worldbank.org/education/" target="_blank" rel="noopener">World Bank Education</a></li>
+          <li><a href="https://southafrica.opendataforafrica.org/" target="_blank" rel="noopener">SA Open Data</a></li>
+          <li><a href="https://www.statssa.gov.za/" target="_blank" rel="noopener">Statistics South Africa</a></li>
+          <li><a href="https://data.un.org/" target="_blank" rel="noopener">UN Data</a></li>
         </ul>
       </div>
-        <span class="floating-graduate">🎓</span>
+      <span class="floating-graduate">🎓</span>
 
       <div class="item">
         <h3>Tutorials</h3>
         <ul>
-          <li><a href="https://www.khanacademy.org">Khan Academy</a></li>
-          <li><a href="https://ocw.mit.edu">MIT OpenCourseWare</a></li>
-          <li><a href="https://www.coursera.org">Coursera</a></li>
+          <li><a href="https://www.khanacademy.org" target="_blank" rel="noopener">Khan Academy</a></li>
+          <li><a href="https://ocw.mit.edu" target="_blank" rel="noopener">MIT OpenCourseWare</a></li>
+          <li><a href="https://www.coursera.org" target="_blank" rel="noopener">Coursera</a></li>
         </ul>
       </div>
-        <span class="floating-graduate">🎓</span>              
+      <span class="floating-graduate">🎓</span>
     </div>
   </section>
 
   <section id="about" class="about-section">
-  <div class="about-container">
-    <h2 class="glow-title">About The Academic</h2>
-    <h3 class="about-line">The Academic was created with one goal in mind: to empower students with credible academic research resources available online.</h3>
-    <h3 class="about-line">As a Postgraduate, I understand how stressful it is to search for reliable and up-to-date research material...</h3>
-    <h3 class="about-line">Whether you're writing your first university essay or preparing for a literature review, The Academic is here to make your journey easier.</h3>
-  </div>
-</section>
-
-<section id="contact" class="contact-section">
-  <div class="contact-container">
-    <h2 class="glow-title">Contact Me</h2>
-    <div class="contact-info">
-      <h4 class="contact-line">Email: <span>lusithiyamkela@gmail.com</span> | <span>yamkelalusithi1@gmail.com</span></h4>
-      <h4 class="contact-line">Phone: <span>+27 66 543 0254</span></h4>
+    <div class="about-container">
+      <h2 class="glow-title">About The Academic</h2>
+      <h3 class="about-line">The Academic was created with one goal in mind: to empower students with credible academic research resources available online.</h3>
+      <h3 class="about-line">As a Postgraduate, I understand how stressful it is to search for reliable and up-to-date research material...</h3>
+      <h3 class="about-line">Whether you're writing your first university essay or preparing for a literature review, The Academic is here to make your journey easier.</h3>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section id="contact" class="contact-section">
+    <div class="contact-container">
+      <h2 class="glow-title">Contact Me</h2>
+      <div class="contact-info">
+        <h4 class="contact-line">Email: <span>lusithiyamkela@gmail.com</span> | <span>yamkelalusithi1@gmail.com</span></h4>
+        <h4 class="contact-line">Phone: <span>+27 66 543 0254</span></h4>
+      </div>
+    </div>
+  </section>
 
   <footer class="footer-section">
-  <p>© 2025 The Academic. By Yamkela Lusithi</p>
-  <span class="floating-emoji">📚</span>
-  <span class="floating-emoji">📖</span>
-  <span class="floating-emoji">📝</span>
-</footer>
+    <p>© 2025 The Academic. By Yamkela Lusithi</p>
+    <span class="floating-emoji">📚</span>
+    <span class="floating-emoji">📖</span>
+    <span class="floating-emoji">📝</span>
+  </footer>
 
-  <script src="script.js"></script>
-
+  <!-- Compiled from database.ts -->
+  <script src='script.ts'></script>
+  <script type="module" src="dist/database.js"></script>
 </body>
 </html>
